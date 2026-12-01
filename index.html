@@ -534,26 +534,23 @@ function renderArticles(){
   g.innerHTML = ARTICLES.map((a,i) => `
     <article class="card fade" onclick="openArticle(${i})">
       <span class="badge">Статья</span>
-      <div class="meta">${a.date}</div>
       <h3>${a.title}</h3>
       <p>${a.desc}</p>
-      <div class="tech-list">${a.tags.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
       <div class="more-hint">Читать →</div>
     </article>`).join('');
   observeFades();
 }
 function openArticle(i){
   const a = ARTICLES[i];
-  const paras = (a.body||a.desc).split(/\n\s*\n/).map(x=>`<p>${x}</p>`).join('');
+  const paras = (a.detail||a.desc).split(/\n\s*\n/).map(x=>`<p>${x}</p>`).join('');
   document.getElementById('pm-body').innerHTML = `
     <span class="badge">Статья</span>
     <h3>${a.title}</h3>
-    <div class="date">${a.date}</div>
-    ${paras}
-    <div class="tech-list" style="margin-bottom:16px;">${a.tags.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>`;
+    ${paras}`;
   document.getElementById('projectModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
+
 
 renderFilters();
 renderProjects();
