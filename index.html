@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Илья Реунов — 1С-разработчик. Отчёты СКД, печатные формы, интеграции, чистка базы. 25 реальных задач с бирж и готовые программы для Windows: платные и бесплатные.">
+<title>Портфолио 1С-разработчика — Илья Реунов</title>
+<style>
+:root{--bg:#080a12;--card:rgba(255,255,255,.045);--solid:#12141d;--text:#eef0f4;--muted:#9aa3b2;--accent:#818cf8;--accent2:#c084fc;--ok:#34d399;--border:rgba(255,255,255,.09);--grad:linear-gradient(135deg,#6366f1,#a855f7,#ec4899)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+::selection{background:rgba(129,140,248,.35)}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#2a2f3c;border-radius:6px}
+.container{max-width:1120px;margin:0 auto;padding:0 18px}
+section{padding:44px 0;position:relative}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+.glow{position:fixed;border-radius:50%;filter:blur(100px);z-index:0;pointer-events:none}
+.glow1{width:420px;height:420px;background:#4338ca;top:-160px;right:-120px;opacity:.15;animation:drift 24s ease-in-out infinite alternate}
+.glow2{width:340px;height:340px;background:#7e22ce;bottom:-140px;left:-120px;opacity:.11;animation:drift 28s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-60px,40px)}}
+nav{position:sticky;top:0;z-index:40;background:rgba(8,10,18,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .container{display:flex;gap:16px;align-items:center;padding:10px 18px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s}
+nav a:hover{color:#fff}
+nav .brand{color:#fff;font-weight:700;margin-right:6px;font-size:.9rem}
+header{position:relative;z-index:1;padding:48px 0 8px;text-align:center}
+.profile{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--grad);padding:3px;flex:none;box-shadow:0 8px 26px rgba(99,102,241,.3)}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:var(--solid)}
+.avatar-fb{width:100%;height:100%;border-radius:50%;background:var(--grad);display:none;align-items:center;justify-content:center;font-weight:800;font-size:1.6rem;color:#fff}
+.profile-text{text-align:left}
+.profile-name{font-size:1.15rem;font-weight:800;color:#fff;letter-spacing:-.3px}
+.profile-role{color:var(--muted);font-size:.85rem;margin-top:2px}
+@media (max-width:640px){.profile{flex-direction:column;text-align:center}.profile-text{text-align:center}}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(99,102,241,.12);border:1px solid rgba(129,140,248,.3);color:#c7d2fe;padding:5px 13px;border-radius:999px;font-size:.76rem;margin-bottom:14px}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-1.4px;line-height:1.1;background:linear-gradient(100deg,#fff 20%,#a5b4fc 50%,#d8b4fe 80%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.subtitle{color:var(--muted);font-size:.98rem;max-width:600px;margin:12px auto 0}
+.typed{color:var(--accent);font-weight:600}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-cta{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:24px}
+.stat{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:12px;padding:12px 14px;transition:transform .25s}
+.stat:hover{transform:translateY(-3px)}
+.stat b{display:block;font-size:1.45rem;letter-spacing:-.4px;background:linear-gradient(90deg,#fff,#c7d2fe);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat span{color:var(--muted);font-size:.74rem}
+.results-label{margin-top:24px;color:var(--muted);font-size:.85rem}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px;text-align:left}
+.res{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-left:3px solid var(--ok);border-radius:10px;padding:11px 13px;transition:transform .25s,border-color .25s}
+.res:hover{transform:translateY(-3px);border-left-color:var(--accent)}
+.res b{display:block;color:#fff;font-size:.84rem;margin-bottom:3px;letter-spacing:-.2px}
+.res span{color:var(--muted);font-size:.76rem;line-height:1.4;display:block}
+.res .num{color:var(--accent);font-weight:700}
+.ticker{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:9px 0;margin-top:28px;background:rgba(255,255,255,.02);position:relative;z-index:1}
+.ticker-track{display:flex;gap:32px;width:max-content;animation:ticker 30s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.ticker-track span{color:var(--muted);font-size:.85rem;white-space:nowrap;display:flex;align-items:center;gap:32px}
+.ticker-track span::after{content:'◆';color:var(--accent);font-size:.55rem}
+h2{font-size:clamp(1.35rem,3vw,1.75rem);color:#fff;letter-spacing:-.5px}
+.sec-sub{color:var(--muted);margin:6px 0 4px;max-width:640px;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px;position:relative;z-index:1}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,opacity .4s;transform-style:preserve-3d}
+.card::after{content:'';position:absolute;inset:0;border-radius:12px;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(129,140,248,.16),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(99,102,241,.2)}
+.card:hover::after{opacity:1}
+.card img.shot{width:100%;border-radius:9px;margin-bottom:10px;max-height:140px;object-fit:cover;display:block;transition:transform .4s}
+.card:hover img.shot{transform:scale(1.03)}
+.badge{display:inline-block;background:rgba(99,102,241,.14);color:#c7d2fe;padding:3px 9px;border-radius:999px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.badge.buy-badge{background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.3)}
+.badge.soon-badge{background:rgba(251,191,36,.12);color:#fcd34d;border:1px solid rgba(251,191,36,.28)}
+.card h3{color:#fff;margin:9px 0 5px;font-size:.98rem;letter-spacing:-.2px}
+.card p{color:var(--muted);font-size:.84rem}
+.tech-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tech-tag{background:rgba(255,255,255,.06);color:var(--muted);padding:2px 8px;border-radius:6px;font-size:.68rem;transition:all .2s}
+.card:hover .tech-tag{background:rgba(99,102,241,.16);color:#c7d2fe}
+.more-hint{margin-top:9px;color:var(--accent);font-size:.78rem;font-weight:600;opacity:.9;transition:margin-left .2s}
+.card:hover .more-hint{margin-left:5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.filter-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:.8rem;font-family:inherit;transition:all .2s}
+.filter-btn:hover{color:#fff;border-color:var(--accent)}
+.filter-btn.active{background:var(--grad);border-color:transparent;color:#fff}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.fade.show{opacity:1;transform:none}
+.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px;position:relative;z-index:1}
+.task{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.task::after{content:'';position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(129,140,248,.14),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.task:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(99,102,241,.18);border-left-color:var(--accent2)}
+.task:hover::after{opacity:1}
+.task .t-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.task h4{color:#fff;font-size:.88rem;letter-spacing:-.2px;line-height:1.3}
+.task .t-price{color:var(--ok);font-weight:700;font-size:.74rem;white-space:nowrap}
+.task .t-need{color:var(--muted);font-size:.78rem;margin-top:5px;line-height:1.4}
+.task .t-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.t-chip{font-size:.64rem;padding:2px 8px;border-radius:5px;background:rgba(255,255,255,.06);color:var(--muted)}
+.t-chip.src{background:rgba(192,132,252,.12);color:#d8b4fe}
+.t-chip.conf{background:rgba(99,102,241,.12);color:#c7d2fe}
+.t-chip.have{background:rgba(52,211,153,.14);color:#6ee7b7}
+.t-chip.wip{background:rgba(251,191,36,.12);color:#fcd34d}
+.task .t-hint{margin-top:8px;color:var(--accent);font-size:.74rem;font-weight:600;transition:margin-left .2s}
+.task:hover .t-hint{margin-left:4px}
+.market-note{margin-top:14px;color:var(--muted);font-size:.78rem;max-width:760px}
+.market-note b{color:var(--text)}
+.mock{background:#0b0f14;border:1px solid rgba(255,255,255,.08);border-radius:9px;margin-bottom:10px;overflow:hidden}
+.mock-head{display:flex;align-items:center;gap:5px;padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.dot{width:8px;height:8px;border-radius:50%}
+.d1{background:#f87171}.d2{background:#fbbf24}.d3{background:#34d399}
+.mock-title{color:var(--muted);font-size:.68rem;margin-left:6px}
+.mock-body{padding:10px;display:flex;flex-direction:column;gap:6px}
+.bar{height:8px;border-radius:4px;background:var(--grad);opacity:.85}
+.bar.w70{width:70%;opacity:.5}.bar.w45{width:45%;opacity:.35}.bar.w90{width:90%}
+.mrow{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);border-bottom:1px dashed rgba(255,255,255,.07);padding:3px 2px}
+.mrow b{font-weight:600}
+.ok-c{color:#34d399}.warn-c{color:#fbbf24}.acc-c{color:var(--accent)}
+.qr{width:38px;height:38px;border-radius:5px;background:conic-gradient(#fff 25%,#0b0f14 0 50%,#fff 0 75%,#0b0f14 0);opacity:.85}
+.bubble{background:rgba(99,102,241,.16);border-radius:10px 10px 10px 4px;padding:7px 10px;font-size:.72rem;color:#dfe3ff;max-width:85%}
+.bubble.out{background:rgba(52,211,153,.13);color:#d3f8e7;border-radius:10px 10px 4px 10px;align-self:flex-end}
+.modal{display:none;position:fixed;inset:0;background:rgba(4,5,9,.8);backdrop-filter:blur(6px);z-index:100;align-items:flex-start;justify-content:center;padding:32px 14px;overflow-y:auto}
+.modal.open{display:flex}
+.modal-content{background:var(--solid);border:1px solid var(--border);border-radius:14px;padding:24px;width:100%;max-width:720px;position:relative;animation:pop .22s ease}
+@keyframes pop{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.modal-close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;line-height:1}
+.modal-close:hover{color:#fff}
+.pm img.shot{width:100%;border-radius:10px;margin:12px 0;display:block}
+.pm h3{color:#fff;font-size:1.25rem;margin:8px 0 5px;letter-spacing:-.3px}
+.pm .date{color:var(--muted);font-size:.78rem;margin-bottom:12px}
+.pm p{color:var(--muted);margin-bottom:10px;font-size:.9rem}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.skill-block{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);padding:16px;border-radius:12px;transition:transform .25s,border-color .25s}
+.skill-block:hover{transform:translateY(-3px);border-color:rgba(129,140,248,.4)}
+.skill-block h3{color:#fff;margin-bottom:6px;font-size:.94rem}
+.skill-block p{color:var(--muted);font-size:.82rem;margin-bottom:10px}
+.bar-track{height:5px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:4px;background:var(--grad);transition:width 1.2s ease .2s}
+.skill-pct{font-size:.7rem;color:var(--accent);font-weight:700;margin-top:5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.step{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:12px;padding:18px;position:relative;transition:transform .25s}
+.step:hover{transform:translateY(-3px)}
+.step .num{position:absolute;top:-12px;left:18px;width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
+.step h3{color:#fff;font-size:.92rem;margin:8px 0 6px}
+.step p{color:var(--muted);font-size:.82rem}
+details{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}
+summary{cursor:pointer;padding:12px 16px;color:#fff;font-weight:600;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--accent);font-size:1.15rem;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 16px 12px;color:var(--muted);font-size:.85rem}
+.form-shell{max-width:660px;margin:0 auto;position:relative;z-index:1;background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 14px 40px rgba(99,102,241,.12);overflow:hidden}
+.form-shell::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,.08),transparent 55%);pointer-events:none}
+.form-shell>*{position:relative}
+iframe.yaform{width:100%;border:none;border-radius:10px;background:#fff;min-height:900px}
+.consent-note{margin-top:10px;font-size:.75rem;color:var(--muted);text-align:center}
+.consent-note a{color:var(--accent)}
+.btn{display:inline-block;padding:10px 20px;border-radius:10px;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all .2s;font-size:.88rem;font-family:inherit}
+.btn-primary{background:var(--grad);color:#fff}
+.btn-primary:hover{transform:scale(1.02);box-shadow:0 6px 20px rgba(99,102,241,.35)}
+.btn-outline{background:transparent;border:1px solid rgba(255,255,255,.16);color:var(--text)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-buy{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;padding:10px 18px;border-radius:9px;font-weight:700;text-decoration:none;display:inline-block;transition:all .2s;font-size:.88rem}
+.btn-buy:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(22,163,74,.3)}
+.btn-exe{display:inline-block;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;padding:10px 18px;border-radius:9px;font-weight:700;text-decoration:none;transition:all .2s;font-size:.88rem}
+.btn-exe:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(22,163,74,.3)}
+.btn-doc{display:inline-block;margin:6px 6px 0 0;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text);font-size:.76rem;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.btn-doc:hover{border-color:var(--accent);color:var(--accent)}
+.price-note{color:var(--muted);font-size:.74rem;margin-top:8px}
+footer{padding:28px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.78rem;position:relative;z-index:1}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:#fff}
+@media (max-width:768px){.grid,.task-grid{grid-template-columns:1fr}}
+.meta{color:var(--muted);font-size:.74rem;margin:2px 0 6px}
+.app-shot{width:100%;border-radius:9px;border:1px solid var(--border);margin-bottom:10px;display:block;object-fit:cover;max-height:140px}
+.app-gallery{display:grid;gap:12px;margin:12px 0}
+.app-fig{margin:0}
+.app-fig img{width:100%;border-radius:10px;border:1px solid var(--border)}
+.app-fig figcaption{font-size:.74rem;color:var(--muted);margin-top:3px}
+.exe-note{font-size:.75rem;color:var(--muted);margin-top:8px}
+#toTop{position:fixed;bottom:20px;right:20px;width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;border:none;font-size:1.05rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:50;box-shadow:0 6px 18px rgba(99,102,241,.35)}
+#toTop.visible{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="glow glow1"></div><div class="glow glow2"></div>
+
+<nav><div class="container">
+<span class="brand">Илья Реунов · 1С</span>
+<a href="#projects">Проекты</a><a href="#tasks">Задачи 1С</a><a href="#tools">Утилиты</a><a href="#shop">Магазин</a><a href="#articles">Статьи</a><a href="#skills">Навыки</a><a href="#process">Порядок работы</a><a href="#faq">FAQ</a><a href="#order">Заказать</a><a href="#contact">Контакты</a>
+</div></nav>
+
+<header><div class="container">
+<div class="profile">
+<div class="avatar">
+<img src="photo.png" alt="Илья Реунов — 1С-разработчик" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="avatar-fb">ИР</div>
+</div>
+<div class="profile-text">
+<div class="profile-name">Илья Реунов</div>
+<div class="profile-role">1С-разработчик · внешние обработки, СКД, интеграции</div>
+</div>
+</div>
+<span class="pill"><i></i>Открыт к заказам · отвечаю ≤ 24 ч</span>
+<h1>Автоматизация на 1С</h1>
+<p class="subtitle">Внешние обработки, отчёты на СКД, интеграции и автоматизация Excel.<br>Сейчас специализируюсь на <span class="typed" id="typed"></span><span class="cursor"></span></p>
+<div class="hero-cta">
+<a href="#order" class="btn btn-primary">Заказать разработку</a>
+<a href="#shop" class="btn btn-outline">Магазин программ</a>
+</div>
+<div class="stats">
+<div class="stat fade"><b data-count="0" id="statProjects">0</b><span>готовых решений</span></div>
+<div class="stat fade"><b>15+</b><span>технологий в стеке</span></div>
+<div class="stat fade"><b>≤ 24</b><span>часа — срок ответа</span></div>
+<div class="stat fade"><b>100%</b><span>доработок с гарантией</span></div>
+</div>
+
+<p class="results-label">Что уже сделано — результаты, а не «обязанности»:</p>
+<div class="results">
+<div class="res fade"><b>Сверка прайсов: час → 10 секунд</b><span>Утилита сравнивает два Excel по артикулу и отдаёт листы «Изменённые / Добавленные / Пропавшие». Раньше это смотрели глазами.</span></div>
+<div class="res fade"><b>Дубли склеены без битых ссылок</b><span>Перед склейкой — проверка <span class="num">НайтиПоСсылкам</span>: элемент с документами не трогается. Дубликаты помечаются, а не удаляются — можно откатить.</span></div>
+<div class="res fade"><b>Аудит базы за один запуск</b><span>«Санитар базы»: дубли, пометки на удаление, непроведённые документы + отчёт в Excel, который можно отдать руководителю как есть.</span></div>
+<div class="res fade"><b>Загрузка из Excel без дублей</b><span>Тест 15 строк: создано 12, 3 повтора распознаны, ошибок 0. Повторный запуск: обновлено 15, создано 0 — файл можно грузить снова.</span></div>
+<div class="res fade"><b>Десятки PDF — одной кнопкой</b><span>Пакетная печать: принтер, копии, порядок файлов. Для офисов, где документы печатали по одному вручную.</span></div>
+<div class="res fade"><b>ДКП + расписка + акт за 2 минуты</b><span>Генератор ДКП: суммы прописью, проверка VIN и паспорта, печать с выбором принтера. Бесплатно, офлайн. Отдельный шаблонизатор не нужен.</span></div>
+</div>
+</div></header>
+
+<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<section id="projects"><div class="container">
+<h2>Проекты</h2>
+<p class="sec-sub">Реальные доработки. Нажмите на карточку — откроется подробное описание задачи, решения и результата.</p>
+<div class="filters" id="filters"></div>
+<div class="grid" id="projectsGrid"></div>
+</div></section>
+
+<section id="tasks" style="background:rgba(255,255,255,.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);"><div class="container">
+<h2>Задачи, за которые реально платят</h2>
+<p class="sec-sub">Выжимка из лент FL.ru, Kwork и биржи Инфостарта (ноябрь–декабрь 2026). Цены — фактические бюджеты заказов и услуг, не «от». Нажмите на карточку: покажу, как решаю и есть ли готовое решение.</p>
+<div class="filters" id="taskFilters"></div>
+<div class="task-grid" id="tasksGrid"></div>
+<p class="market-note"><b>Как читать статусы:</b> «Готово» — решение уже на сайте, можно скачать или взять за основу. «В работе» — делаю сейчас, выложу в течение 1–2 недель. «Могу взять» — задача знакома, но готовой обработки пока нет: не обещаю того, чего ещё не сделал.</p>
+</div></section>
+
+<section id="tools"><div class="container">
+<h2>Полезные утилиты</h2>
+<p class="sec-sub">Готовые программы для Windows и бесплатные обработки 1С: скачали — запустили — работает. У каждой программы есть README и инструкция — скачиваются прямо с карточки.</p>
+<div class="grid" id="appsGrid"></div>
+</div></section>
+
+<section id="shop" style="background:rgba(255,255,255,.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);"><div class="container">
+<h2>Магазин</h2>
+<p class="sec-sub">Мини-программы для Windows от 200 до 2 000 ₽. Платные — оплата картой или СБП через Робокассу, чек на почту автоматически, файл — на вашу почту в течение рабочего дня. Бесплатные — скачиваются сразу. README и инструкция — у каждой.</p>
+<div class="grid" id="shopGrid"></div>
+<p class="price-note" style="margin-top:14px;">Условия продажи — в <a href="offer.html" style="color:var(--accent);">публичной оферте</a>. Цифровой товар возврату не подлежит; при нерабочем файле — замена или возврат денег в течение 14 дней.</p>
+</div></section>
+
+<section id="articles"><div class="container">
+<h2>Статьи</h2>
+<p class="sec-sub">Короткие заметки из практики: типовые ошибки 1С, их причины и способы исправить. Нажмите на карточку, чтобы прочитать целиком.</p>
+<div class="grid" id="articlesGrid"></div>
+</div></section>
+
+<section id="skills" style="background:rgba(255,255,255,.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);"><div class="container">
+<h2>Навыки</h2>
+<p class="sec-sub">Платформа 8.3, управляемые формы, язык запросов, СКД, интеграции, оптимизация.</p>
+<div class="skills-grid">
+<div class="skill-block fade"><h3>СКД и язык запросов</h3><p>Отчёты на СКД, запросы с соединениями и временными таблицами, контроль производительности.</p><div class="bar-track"><div class="bar-fill" data-w="85"></div></div><div class="skill-pct">85%</div></div>
+<div class="skill-block fade"><h3>Интеграции и API</h3><p>HTTP-запросы, парсинг JSON/XML, обмены с сайтами, Telegram, CRM, маркетплейсами.</p><div class="bar-track"><div class="bar-fill" data-w="75"></div></div><div class="skill-pct">75%</div></div>
+<div class="skill-block fade"><h3>Обработки данных</h3><p>Загрузка из Excel, поиск и склейка дублей, массовое изменение реквизитов, транзакции.</p><div class="bar-track"><div class="bar-fill" data-w="80"></div></div><div class="skill-pct">80%</div></div>
+<div class="skill-block fade"><h3>Excel и VBA</h3><p>Сводные отчёты из многих файлов, генерация документов, сверки таблиц, рассылки.</p><div class="bar-track"><div class="bar-fill" data-w="90"></div></div><div class="skill-pct">90%</div></div>
+</div>
+</div></section>
+
+<section id="process"><div class="container">
+<h2>Как проходит работа</h2>
+<p class="sec-sub">Прозрачно, с фиксацией договорённостей в переписке.</p>
+<div class="steps">
+<div class="step fade"><span class="num">1</span><h3>Заявка и разбор задачи</h3><p>Вы описываете задачу в форме ниже. Я задаю уточняющие вопросы и предлагаю решение с оценкой срока и цены.</p></div>
+<div class="step fade"><span class="num">2</span><h3>Демо-версия</h3><p>Делаю рабочий прототип, показываю на скриншоте или видео. Вносим правки до полного попадания.</p></div>
+<div class="step fade"><span class="num">3</span><h3>Сдача и поддержка</h3><p>Передаю обработку с инструкцией, неделю отвечаю на вопросы и правю мелочи бесплатно.</p></div>
+</div>
+</div></section>
+
+<section id="faq"><div class="container">
+<h2>Частые вопросы</h2>
+<div style="margin-top:16px;">
+<details class="fade"><summary>Сколько стоит доработка 1С?</summary><p>Простая печатная форма или отчёт — от 1 500 ₽. Обработка с бизнес-логикой — от 3 000 ₽. Интеграции — от 5 000 ₽. Точную оценку даю после разбора задачи, до начала работ.</p></details>
+<details class="fade"><summary>Как быстро сделаете?</summary><p>Типовые задачи — 1–3 дня. Интеграции — 3–7 дней. Срочные задачи обсуждаются отдельно.</p></details>
+<details class="fade"><summary>Работаете с какой конфигурацией?</summary><p>УТ, Бухгалтерия, КА, УНФ, Розница. Работаю и с типовыми, и с доработанными конфигурациями — включая чужие доработки.</p></details>
+<details class="fade"><summary>Как оплатить и есть ли гарантия?</summary><p>Оплата после сдачи демо-версии, по договорённости. Неделя бесплатных правок после сдачи — гарантия, что всё работает как нужно.</p></details>
+<details class="fade"><summary>Как получить программу после оплаты?</summary><p>После оплаты файл отправляется на вашу электронную почту в течение одного рабочего дня. Оплата — картой или по СБП через Робокассу, кассовый чек приходит на почту автоматически.</p></details>
+<details class="fade"><summary>Можно ли вернуть программу?</summary><p>Программное обеспечение надлежащего качества возврату не подлежит (ст. 26.1 закона «О защите прав потребителей»). Если файл не запускается или работает с дефектом — в течение 14 дней заменю его или верну деньги. Подробности — в <a href="offer.html" style="color:var(--accent);">оферте</a>.</p></details>
+<details class="fade"><summary>Что значит «В работе» в разделе задач?</summary><p>Это задачи, которые я решаю прямо сейчас и выложу в течение 1–2 недель. Я не продаю и не обещаю то, чего ещё нет: у каждой карточки честный статус — «Готово», «В работе» или «Могу взять».</p></details>
+</div>
+</div></section>
+
+<section id="order" style="background:rgba(255,255,255,.02);border-top:1px solid var(--border);"><div class="container">
+<h2>Заказать разработку</h2>
+<p class="sec-sub" style="margin-bottom:16px;">Опишите задачу — предложу решение и оценку. Отвечаю в течение дня.</p>
+<div class="form-shell">
+<iframe src="https://forms.yandex.ru/u/6b111a60c45c07f7bfc9bd53?iframe=1" frameborder="0" name="ya-form-6b111a60c45c07f7bfc9bd53" width="100%" height="900" class="yaform" title="Форма заявки"></iframe>
+<p class="consent-note">Заполняя форму, вы даёте согласие на обработку персональных данных в соответствии с <a href="policy.html">политикой конфиденциальности</a>.</p>
+</div>
+</div></section>
+
+<section id="contact"><div class="container">
+<h2>Контакты</h2>
+<p class="sec-sub" style="margin-bottom:14px;">Почта: <b style="color:var(--text)">ijavaman@ya.ru</b> · Телефон: <b style="color:var(--text)">+7 951 134-75-42</b></p>
+<a href="mailto:ijavaman@ya.ru" class="btn btn-primary">Написать на почту</a>
+</div></section>
+
+<footer><div class="container">
+© 2026 · Илья Реунов · Портфолио 1С-разработчика. Все проекты — реальные доработки.<br>
+Самозанятый гражданин РФ · ИНН 312012216281 · Продажа осуществляется на условиях <a href="offer.html">публичной оферты</a> · <a href="policy.html">Политика конфиденциальности</a>
+</div></footer>
+
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<div class="modal" id="projectModal"><div class="modal-content pm">
+<button class="modal-close" onclick="closeProject()">×</button>
+<div id="pm-body"></div>
+</div></div>
+
+<script>
+/* ── Живой фон: частицы (компактный режим) ── */
+(function(){
+const c=document.getElementById('particles'),ctx=c.getContext('2d');
+let w,h,pts=[];
+function resize(){w=c.width=innerWidth;h=c.height=innerHeight;}
+resize();addEventListener('resize',resize);
+const N=Math.min(50,Math.floor(w/26));
+for(let i=0;i<N;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.4+.4});
+function tick(){
+ctx.clearRect(0,0,w,h);
+pts.forEach((p,i)=>{
+p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(139,150,246,.45)';ctx.fill();
+for(let j=i+1;j<pts.length;j++){
+const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);
+if(d<110){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(129,140,248,'+(.1*(1-d/110))+')';ctx.stroke();}
+}
+});
+requestAnimationFrame(tick);
+}
+tick();
+})();
+
+/* ── Генерация README и инструкций ── */
+function downloadTxt(fn,txt){
+const b=new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf-8'});
+const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function genReadme(o){
+const lines=[
+o.name,'='.repeat(Math.min(60,o.name.length)),o.ver||'','',
+'ОПИСАНИЕ',o.desc,'',
+'ТЕХНОЛОГИИ: '+(o.tags||[]).join(', '),'',
+'ТРЕБОВАНИЯ',o.req||'Windows 10/11. Установка не требуется. Первый запуск может занять 5–10 секунд.','',
+o.paid?'ПОКУПКА И ДОСТАВКА':'СКАЧАТЬ',
+o.paid?('Цена: '+o.price+' руб. Оплата картой или СБП через Робокассу. Кассовый чек — на почту автоматически. Файл приходит на вашу почту в течение одного рабочего дня после оплаты.'):(o.url||'Ссылка появится после релиза.'),'',
+'ПОДДЕРЖКА','Илья Реунов · ijavaman@ya.ru · +7 951 134-75-42','Сайт: https://reunov-dev.github.io','',
+'УСЛОВИЯ',
+o.paid?'Цифровой товар возврату не подлежит. При нерабочем файле — замена или возврат денег в течение 14 дней. Оферта: https://reunov-dev.github.io/offer.html':'Бесплатно для личного и коммерческого использования. Перед массовыми операциями с данными делайте резервную копию. Автор не несёт ответственности за потерянные данные.'
+];
+downloadTxt('README_'+o.slug+'.txt',lines.join('\r\n'));
+}
+function genInstr(o){
+downloadTxt('Instrukciya_'+o.slug+'.txt',o.name+'\r\n'+(o.ver||'')+'\r\n\r\n'+(o.details||o.desc));
+}
+
+const PROJECTS=[
+{cat:'Отчёты и формы',badge:'Печатная форма',title:'Счёт на оплату с QR и логотипом',desc:'Универсальная внешняя печатная форма: автоподстановка реквизитов, QR-код для СБП, логотип организации, вывод в PDF.',details:'Задача: типовой счёт не устраивал заказчика — нужны были логотип, QR для оплаты по СБП и свои поля примечаний.\n\nРешение: внешняя печатная форма на макете табличного документа, генерация QR встроенными средствами платформы, подстановка реквизитов организации и логотипа из настроек.\n\nРезультат: менеджеры отправляют счета одной кнопкой, оплата по QR ускорила поступления.',tags:['1С','Макеты','Управляемые формы'],mock:'invoice',img:null,imgs:[],date:null,link:null,linkText:''},
+{cat:'Отчёты и формы',badge:'Отчёт СКД',title:'Продажи по менеджерам с ABC-анализом',desc:'Группировки по периодам, ABC-анализ, условное оформление отставаний. Быстрее типового за счёт оптимизированного запроса.',details:'Задача: руководителю отдела продаж нужен был один отчёт вместо трёх типовых.\n\nРешение: отчёт на СКД — расчёт ABC-категорий в запросе, группировки по менеджерам и месяцам, условное оформление отставаний от плана.\n\nРезультат: планёрка проходит по одному отчёту, типовой аналогичный запрос ускорен за счёт оптимизации соединений.',tags:['СКД','Язык запросов','Вычисляемые поля'],mock:'sales',img:null,imgs:[],date:null,link:null,linkText:''},
+{cat:'Интеграции',badge:'Интеграция',title:'Уведомления в Telegram при новом заказе',desc:'Обработка отправляет сообщение в чат при создании заказа или падении остатка ниже минимума. HTTP-запросы, обработка ошибок, логирование.',details:'Задача: менеджеры узнавали о новых заказах с опозданием, остатки критичных позиций заканчивались без предупреждения.\n\nРешение: подписка на события документов, отправка сообщений через Telegram Bot API (HTTPСоединение, JSON), регламентное задание для контроля остатков, журнал ошибок в регистр сведений.\n\nРезультат: реакция на заказы — минуты вместо часов, падения остатков видны сразу.',tags:['HTTP-сервисы','API','Обработка ошибок'],mock:'tg',img:null,imgs:[],date:null,link:null,linkText:''},
+{cat:'Данные',badge:'Загрузка данных',title:'Загрузка номенклатуры из Excel с поиском дублей',desc:'Читает XLSX, сам распознаёт колонки по заголовкам, находит дубли по артикулу и обновляет существующие элементы вместо создания копий. Каждая строка — в своей транзакции, плюс журнал загрузки.',details:'Задача: прайс-листы поставщиков приходят в Excel, переносятся в справочник «Номенклатура» вручную — это часы работы и источник дублей: один и тот же товар заведён под разными именами.\n\nРешение: внешняя обработка для 1С 8.3. Читает XLSX напрямую (табличный документ), распознаёт колонки «Наименование», «Артикул», «Цена» по заголовкам первой строки — их порядок в файле не важен. Дубли ищет по артикулу: индекс существующей номенклатуры собирается одним запросом на весь файл, повторы и внутри файла, и в базе обрабатываются одинаково — существующий элемент обновляется, а не создаётся заново. Цены чистятся от неразрывных пробелов и текстовых пометок, битая строка не прерывает загрузку: каждая строка обрабатывается в своей транзакции. Группа справочника создаётся автоматически, весь ход загрузки виден в журнале с построчным статусом.\n\nРезультат: проверено на тестовом файле из 15 строк. Первый запуск — создано 12 позиций, 3 повтора внутри файла корректно распознаны как дубли, ошибок нет. Повторный запуск — создано 0, обновлено все 15, ошибок нет: повторная загрузка того же файла ничего не ломает.',tags:['Чтение файлов','Язык запросов','Транзакции','Асинхронные методы'],mock:'excel',img:'shot-excel-1.png',imgs:['shot-excel-1.png','shot-excel-2.png'],date:'ноябрь 2026',link:null,linkText:''},
+{cat:'Данные',badge:'Обработка данных',title:'Поиск и склейка дублей номенклатуры',desc:'Находит дубли справочника по наименованию или артикулу, группирует их с перечнем кодов и склеивает безопасно: перед склейкой проверяется НайтиПоСсылкам — элемент с документами обработка не тронет.',details:'Задача: пакетная загрузка наполнила справочник копиями — одна и та же фреза заведена четыре раза, всего девять групп дублей. Просто удалить нельзя: на элементе могут висеть документы, и физическое удаление рождает битые ссылки.\n\nРешение: внешняя обработка для управляемых форм. Поиск группирует элементы по наименованию или артикулу и показывает группы с кодами. Склейка перед изменениями вызывает НайтиПоСсылкам: если дубликат где-то используется, обработка откажется работать и покажет, где именно. Если ссылок нет — пустые реквизиты главного элемента (артикул, наименование) заполняются из дублей, а дубликаты помечаются на удаление, но не удаляются физически: данные можно вернуть.\n\nРезультат: на учебной базе поиск нашёл 9 групп дублей; склейка выполняется одним нажатием после автоматической проверки ссылок. Обработку можно скачать и использовать как есть.',tags:['Управляемые формы','Язык запросов','НайтиПоСсылкам'],mock:'dupes',img:'skleika_dubley.png',imgs:['skleika_dubley.png'],date:'декабрь 2026',link:'ПоискДублейНоменклатуры.epf',linkText:'Скачать обработку (.epf)',download:true},
+{cat:'Данные',badge:'Аудит',title:'Санитар базы — аудит и уборка',desc:'Один запуск — и отчёт: дубли номенклатуры и контрагентов, пометки на удаление, непроведённые документы за период. Экспорт в Excel одной кнопкой.',details:'Задача: перед чисткой дублей нужно понять масштаб — что и где накопилось.\n\nРешение: внешняя обработка для 1С 8.3. Один запуск — и на экране сводка: дубли номенклатуры по наименованию, дубли контрагентов по ИНН, количество помеченных на удаление, непроведённые документы за период по всем видам сразу. Каждой находке присваивается уровень «Ок / Внимание / Опасно» — отчёт читается за пять секунд. Полный список находок с кодами — в таблице «Подробности». Кнопка «Экспорт Excel» сохраняет отчёт файлом, который можно отдать руководителю как есть.\n\nРезультат: проверено на учебной базе — аудит формирует сводку без ошибок, экспорт сохраняет файл отчёта рядом с базой. Обработку можно скачать и использовать как есть.',tags:['Язык запросов','Метаданные','Табличный документ','Экспорт в Excel'],mock:'sanitar',img:'sanitar_bazy.png',imgs:['sanitar_bazy.png'],date:'декабрь 2026',link:'SanitarBazy.epf',linkText:'Скачать обработку (.epf)',download:true},
+{cat:'Интеграции',badge:'Интеграция',title:'Выгрузка остатков и цен на маркетплейсы',desc:'Обмен с Ozon и Wildberries: остатки, цены, статусы заказов. Работает по расписанию без участия человека.',details:'Задача: остатки на маркетплейсах расходились с базой, цены обновлялись вручную.\n\nРешение: регламентное задание выгружает остатки и цены по API Ozon/WB, загружает новые заказы, логирует обмены.\n\nРезультат: данные на площадках актуальны круглосуточно, заказы падают в 1С автоматически.',tags:['API','JSON','Регламентные задания'],mock:'market',img:null,imgs:[],date:null,link:null,linkText:''},
+{cat:'Данные',badge:'Обработка данных',title:'Поиск и склейка дублей контрагентов',desc:'Находит дубли по ИНН, наименованию и телефону, объединяет в один элемент с переносом всех ссылок. Пакетная обработка с предпросмотром.',details:'Задача: в базе за годы накопились сотни дублей контрагентов, взаиморасчёты «размазались».\n\nРешение: обработка ищет дубли по совпадению ИНН/КПП, нормализованного наименования и телефона, показывает пары с предпросмотром, при объединении переносит все ссылки на выбранный элемент.\n\nРезультат: база очищена, отчёты по взаиморасчётам стали достоверными.',tags:['Язык запросов','Транзакции','Предпросмотр'],mock:'dupes',img:null,imgs:[],date:null,link:null,linkText:''}
+];
+
+function mockHTML(t){
+const head=ti=>`<div class="mock-head"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="mock-title">${ti}</span></div>`;
+const body={
+invoice:head('Счёт на оплату № 0001')+`<div class="mock-body"><div class="bar w90"></div><div class="bar w70"></div><div class="bar w45"></div><div style="display:flex;justify-content:space-between;align-items:flex-end;"><span class="mrow" style="border:none;padding:0;">К оплате: <b class="acc-c">12 400 ₽</b></span><div class="qr"></div></div></div>`,
+sales:head('Продажи по менеджерам — ABC')+`<div class="mock-body"><div class="mrow"><span>Иванов И.</span><b class="ok-c">1 240 500 ₽</b><b class="ok-c">A</b></div><div class="mrow"><span>Петров П.</span><b class="ok-c">830 200 ₽</b><b class="warn-c">B</b></div><div class="mrow" style="border:none;"><span>Сидоров С.</span><b class="warn-c">120 900 ₽</b><b class="warn-c">C</b></div></div>`,
+tg:head('Telegram · Новый заказ')+`<div class="mock-body"><div class="bubble">Новый заказ № 00042 — 3 позиции</div><div class="bubble out">Остаток «Болт М8» ниже минимума!</div></div>`,
+excel:head('Загрузка из Excel — 1 240 строк')+`<div class="mock-body"><div class="mrow"><span>Болт М8</span><b class="ok-c">загружено</b></div><div class="mrow"><span>Болт М8 (дубль)</span><b class="warn-c">склеено</b></div><div class="mrow" style="border:none;"><span>Гайка М10</span><b class="ok-c">загружено</b></div></div>`,
+sanitar:head('Санитар базы — аудит')+`<div class="mock-body"><div class="mrow"><span>Дубли номенклатуры</span><b class="warn-c">7 групп</b></div><div class="mrow"><span>Дубли контрагентов (ИНН)</span><b class="warn-c">2 группы</b></div><div class="mrow"><span>Непроведённые документы</span><b class="ok-c">0</b></div><div class="mrow" style="border:none;"><span>Экспорт в Excel</span><b class="ok-c">✔ готово</b></div></div>`,
+market:head('Ozon · остатки')+`<div class="mock-body"><div class="bar w90"></div><div class="bar w70"></div><div class="bar w45"></div><div class="mrow" style="border:none;"><span>Выгрузка</span><b class="ok-c">выполнена</b></div></div>`,
+dupes:head('Поиск дублей контрагентов')+`<div class="mock-body"><div class="mrow"><span>ООО Ромашка (ИНН 3100...)</span><b class="ok-c">оставляем</b></div><div class="mrow" style="border:none;"><span>ООО "Ромашка"</span><b class="warn-c">склеиваем →</b></div></div>`,
+default:head('Решение на 1С')+`<div class="mock-body"><div class="bar w90"></div><div class="bar w70"></div><div class="bar w45"></div></div>`};
+return `<div class="mock">${body[t]||body.default}</div>`;
+}
+
+let activeFilter='Все';
+function renderFilters(){
+const cats=['Все',...new Set(PROJECTS.map(p=>p.cat))];
+document.getElementById('filters').innerHTML=cats.map(c=>`<button class="filter-btn ${c===activeFilter?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join('');
+}
+function setFilter(c){activeFilter=c;renderFilters();renderProjects();}
+function renderProjects(){
+const g=document.getElementById('projectsGrid');
+const list=PROJECTS.map((p,i)=>({p,i})).filter(({p})=>activeFilter==='Все'||p.cat===activeFilter);
+g.innerHTML=list.map(({p,i})=>`
+<article class="card fade" onclick="openProject(${i})">
+${p.img?`<img class="shot" src="${p.img}" alt="${p.title}" loading="lazy">`:mockHTML(p.mock)}
+<span class="badge">${p.badge}</span>
+<h3>${p.title}</h3>
+<p>${p.desc}</p>
+<div class="tech-list">${p.tags.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
+<div class="more-hint">Подробнее →</div>
+</article>`).join('');
+observeFades();
+}
+function projDocs(i){
+const p=PROJECTS[i];
+genReadme({name:p.title,slug:(p.link||'obrabotka_'+i).replace(/\.epf$/i,''),ver:'1С:Предприятие 8.3 · внешняя обработка (.epf)',desc:p.desc,tags:p.tags,url:'https://reunov-dev.github.io/'+p.link,paid:false,req:'1С:Предприятие 8.3, управляемые формы. Подключение: Файл → Открыть. Работайте на копии базы.'});
+}
+function projInstr(i){
+const p=PROJECTS[i];
+genInstr({name:p.title,slug:(p.link||'obrabotka_'+i).replace(/\.epf$/i,''),ver:'1С:Предприятие 8.3',details:p.details});
+}
+function openProject(i){
+const p=PROJECTS[i];
+const gallery=(p.imgs&&p.imgs.length)?p.imgs:(p.img?[p.img]:[]);
+const paras=(p.details||p.desc).split(/\n\s*\n/).map(x=>`<p>${x}</p>`).join('');
+document.getElementById('pm-body').innerHTML=`
+<span class="badge">${p.badge}</span>
+<h3>${p.title}</h3>
+<div class="date">${p.cat}${p.date?' · '+p.date:''}</div>
+${gallery.length?gallery.map(s=>`<img class="shot" src="${s}" alt="">`).join(''):mockHTML(p.mock)}
+${paras}
+<div class="tech-list" style="margin-bottom:14px;">${p.tags.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
+${p.link?`<a class="btn btn-outline" href="${p.link}" ${p.download?'download':''} rel="noopener">${p.linkText||'Открыть публикацию'}</a>
+<div><button class="btn-doc" onclick="projDocs(${i})">📄 README.txt</button><button class="btn-doc" onclick="projInstr(${i})">📄 Инструкция.txt</button></div>`:''}`;
+document.getElementById('projectModal').classList.add('open');
+document.body.style.overflow='hidden';
+}
+function closeProject(){document.getElementById('projectModal').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProject();});
+document.getElementById('projectModal').addEventListener('click',e=>{if(e.target.id==='projectModal')closeProject();});
+
+let io;
+function observeFades(){
+if(io)io.disconnect();
+io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.fade:not(.show)').forEach(el=>io.observe(el));
+}
+
+/* ── 25 задач с бирж ── */
+const TASKS=[
+{cat:'Отчёты и СКД',t:'Внешний отчёт по ДДС по номенклатурным группам',need:'Движение денег в разрезе групп номенклатуры — типового отчёта нет.',price:'9 000 ₽',src:'FL.ru',conf:'БП 3.0',how:'Внешний отчёт СКД: измерения — группа и период, ресурсы — приход/расход, расшифровка до карточки счёта. Конфигурацию не трогаем, обновления идут штатно.',status:'can'},
+{cat:'Отчёты и СКД',t:'Отчёт по продажам с ABC-анализом',need:'Один отчёт вместо трёх типовых + подсветка отстающих менеджеров.',price:'1 500–6 000 ₽',src:'Kwork / FL.ru',conf:'УТ 11',how:'ABC-категории считаются в запросе, группировки по менеджерам и месяцам, условное оформление отклонений от плана. Уже сделано — лежит в «Проектах».',status:'have',proj:1},
+{cat:'Отчёты и СКД',t:'Доработка существующего отчёта или его СКД',need:'Добавить колонку, разрез, фильтр, поправить группировку.',price:'1 000–1 500 ₽',src:'Kwork',conf:'УТ / КА / ERP',how:'Доп. поля и наборы данных, вычисляемые поля, новые группировки. Показываю скрин «до/после». Внешний отчёт — конфигурация остаётся на поддержке.',status:'can'},
+{cat:'Отчёты и СКД',t:'Остатки на складах с оборотами за период',need:'Остаток на начало, приход, расход, остаток на конец — в одной таблице.',price:'2 000–4 000 ₽',src:'Kwork / FL.ru',conf:'УТ / Розница',how:'Временная таблица начальных остатков + обороты из регистра накопления, колонки через вычисляемые поля СКД, расшифровка до документа.',status:'can'},
+{cat:'Отчёты и СКД',t:'KPI для менеджера по логистике',need:'Заказчик выдаёт показатели — нужно видоизменить расчёт KPI.',price:'1 000 ₽',src:'FL.ru',conf:'УТ / КА',how:'Регистр сведений с плановыми показателями + отчёт СКД с процентом выполнения и расшифровкой в документы.',status:'can'},
+{cat:'Печатные формы',t:'Внести изменения в печатную форму',need:'Свои поля, колонки, шапка с логотипом, порядок вывода.',price:'1 500–4 000 ₽',src:'FL.ru / Kwork',conf:'любая 8.3',how:'Внешняя печатная форма на макете табличного документа: конфигурация не снимается с поддержки, форма живёт отдельно и переживает обновления.',status:'have',proj:0},
+{cat:'Печатные формы',t:'Счёт на оплату с логотипом и QR для СБП',need:'Типовой счёт не устраивает: нужен QR и свои примечания.',price:'1 500–3 000 ₽',src:'Kwork',conf:'УТ / БП',how:'QR генерируется встроенными средствами платформы, реквизиты и логотип — из настроек. Готовое решение в «Проектах».',status:'have',proj:0},
+{cat:'Печатные формы',t:'Акт сверки: доп. колонки, разбивка по договорам',need:'Вывести аванс в валюте регл. учёта, разбить сальдо по договорам.',price:'2 000–6 000 ₽',src:'FL.ru / форумы',conf:'БП / УТ',how:'Доработка макета акта сверки через расширение: доп. колонки, группировка по договорам, сверка сальдо по обоим документам.',status:'can'},
+{cat:'Печатные формы',t:'Печать этикеток и штрихкодов партиями',need:'Выбор номенклатуры → печать этикеток на принтер.',price:'3 000–6 000 ₽',src:'Kwork / FL.ru',conf:'УТ / Розница',how:'Табличный список, генерация штрихкода, вывод на выбранный принтер, шаблон размера этикетки в настройках. Десктопный «Генератор этикеток» уже в работе — выйдет в декабре.',status:'wip'},
+{cat:'Данные и Excel',t:'Залить каталог товаров из Excel в УНФ',need:'Прайс поставщика в Excel → справочник «Номенклатура». На заказ 20+ откликов.',price:'договорная',src:'FL.ru',conf:'УНФ',how:'Внешняя обработка: читает XLSX, распознаёт колонки по заголовкам, ищет дубли по артикулу, каждая строка в своей транзакции, журнал загрузки. Проверено на тестовом файле — решение в «Проектах».',status:'have',proj:3},
+{cat:'Данные и Excel',t:'Из Excel создаются документы реализации',need:'Строки прайса → реализации, без ручного ввода.',price:'3 000–5 000 ₽',src:'FL.ru',conf:'УТ / БП',how:'Чтение файла → заполнение табличной части → создание и проведение в транзакции, построчный отчёт по ошибкам. Битая строка не роняет всю загрузку.',status:'can'},
+{cat:'Данные и Excel',t:'Загрузка банковских выписок и сверка платежей',need:'Файл из банка → документы оплаты, сверка с контрагентами.',price:'3 000–8 000 ₽',src:'Kwork / FL.ru',conf:'БП',how:'Парсинг файла клиент-банка, сопоставление по ИНН и сумме, предпросмотр перед созданием документов, отчёт о несопоставленных строках.',status:'can'},
+{cat:'Чистка базы',t:'Устранить дубли номенклатуры',need:'Одна позиция заведена 3–4 раза; типовая обработка ограничена 1500 дублей.',price:'2 000–5 000 ₽',src:'Инфостарт / форумы',conf:'УТ / КА',how:'Поиск по нормализованному наименованию и артикулу, отчёт по группам, склейка с проверкой НайтиПоСсылкам. Готовая .epf — на скачивание.',status:'have',proj:4},
+{cat:'Чистка базы',t:'Поиск и склейка дублей контрагентов',need:'Взаиморасчёты «размазаны» по копиям одного клиента.',price:'2 000–5 000 ₽',src:'Kwork / FL.ru',conf:'БП / УТ',how:'Совпадение по ИНН/КПП, нормализованному наименованию и телефону, предпросмотр пар, перенос ссылок на выбранный элемент. Решение в «Проектах».',status:'have',proj:7},
+{cat:'Чистка базы',t:'Аудит базы перед чисткой',need:'Понять масштаб: что и где накопилось, прежде чем что-то удалять.',price:'1 500–4 000 ₽',src:'FL.ru',conf:'любая 8.3',how:'«Санитар базы»: сводка по дублям, пометкам на удаление и непроведённым, уровни Ок/Внимание/Опасно, экспорт в Excel. Готовая .epf.',status:'have',proj:5},
+{cat:'Интеграции',t:'Обмен с сайтом на Битрикс: товары, цены, остатки, заказы',need:'Настроить или починить модуль обмена после обновления УТ.',price:'4 000–15 000 ₽',src:'FL.ru',conf:'УТ 11.5 + Битрикс',how:'Разбор журнала обмена, исправление правил сопоставления, тест на копии базы, затем прогон в рабочей. Самая массовая задача на биржах.',status:'can'},
+{cat:'Интеграции',t:'Перенос НСИ и остатков из БП в КА (COM)',need:'Справочники и начальные остатки переезжают в новую базу.',price:'5 000–15 000 ₽',src:'FL.ru',conf:'БП → КА',how:'Выгрузка через COM-соединение или правила обмена, сопоставление по ИНН/артикулу, контроль итогов до и после, отчёт о расхождениях.',status:'can'},
+{cat:'Интеграции',t:'Переход с БП на УТ + обмен между базами',need:'Перенести базу, расширения, настроить постоянный обмен.',price:'договорная',src:'FL.ru',conf:'БП → УТ 11.6',how:'План перехода: что переносим, что остаётся, правила обмена и расписание. Поэтапно на копии, с проверкой ключевых операций перед переключением.',status:'can'},
+{cat:'Интеграции',t:'Уведомления в Telegram о заказах и остатках',need:'Менеджеры узнают о заказах с опозданием, остатки кончаются без предупреждения.',price:'3 000–7 000 ₽',src:'Kwork / FL.ru',conf:'УТ / УНФ',how:'Подписка на события, Telegram Bot API (HTTPСоединение, JSON), регламентное задание контроля остатков, журнал ошибок. Готовое решение в «Проектах».',status:'have',proj:2},
+{cat:'Интеграции',t:'Обмен с Ozon и Wildberries: остатки, цены, заказы',need:'Данные на площадках расходятся с базой, цены обновляются вручную.',price:'8 000–25 000 ₽',src:'FL.ru',conf:'УТ / КА / УНФ',how:'Регламентное задание по API площадок: выгрузка остатков и цен, загрузка заказов и статусов, логирование. У каждой площадки свой формат и лимиты обращений.',status:'have',proj:6},
+{cat:'Интеграции',t:'Маркировка «Честный знак»: коды, нанесение, отгрузка',need:'Производство одежды: связать 1С с e-com площадками и ЧЗ.',price:'10 000–30 000 ₽',src:'FL.ru',conf:'УТ / КА / ERP',how:'Заказ и получение кодов, ввод в оборот, агрегация, передача в УПД при отгрузке. Требования оператора меняются — закладываю обновление форматов.',status:'can'},
+{cat:'Интеграции',t:'Приём оплат: ссылка Робокассы из счёта + статус в 1С',need:'Выставить ссылку на оплату из счёта и автоматически фиксировать оплату.',price:'5 000–12 000 ₽',src:'FL.ru',conf:'УТ / БП / УНФ',how:'Генерация платёжной ссылки из документа, приём callback о статусе, создание документа поступления. Есть готовая интеграция Робокассы для 1С — берём её за основу.',status:'can'},
+{cat:'Поддержка и исправления',t:'База не запускается после сбоя (Розница, РИБ)',need:'Предприятие падает с ошибкой, работает только конфигуратор.',price:'3 000 ₽',src:'FL.ru',conf:'Розница 2.3',how:'Диагностика на копии: тестирование и исправление ИБ, проверка журнала регистрации, поиск проблемного объекта. Рабочую базу не трогаю до понимания причины.',status:'can'},
+{cat:'Поддержка и исправления',t:'Обновление конфигурации + перенос доработок',need:'Обновить типовую, не потеряв чужие доработки.',price:'3 000–12 000 ₽',src:'FL.ru / Kwork',conf:'БП / УТ / ЗУП',how:'Сначала копия: сравнение объединение, перенос доработок, прогон ключевых операций, только потом рабочая база. Расширения и внешние — переживают обновление сами.',status:'can'},
+{cat:'Поддержка и исправления',t:'Оптимизация: медленно проводится документ / тяжёлый отчёт',need:'Проведение занимает минуты, отчёт «висит» на больших периодах.',price:'3 000–10 000 ₽',src:'FL.ru / Kwork',conf:'УТ / КА / ERP',how:'Замер производительности, анализ запроса: лишние соединения, запросы в цикле, отсутствие индексов. Переписываю на временные таблицы, показываю время до/после.',status:'can'}
+];
+
+let activeTaskFilter='Все';
+const TASK_STATUS={have:['Готово','have'],wip:['В работе','wip'],can:['Могу взять','']};
+function renderTaskFilters(){
+const cats=['Все',...new Set(TASKS.map(t=>t.cat))];
+document.getElementById('taskFilters').innerHTML=cats.map(c=>`<button class="filter-btn ${c===activeTaskFilter?'active':''}" onclick="setTaskFilter('${c}')">${c}</button>`).join('');
+}
+function setTaskFilter(c){activeTaskFilter=c;renderTaskFilters();renderTasks();}
+function renderTasks(){
+const g=document.getElementById('tasksGrid');
+const list=TASKS.map((t,i)=>({t,i})).filter(({t})=>activeTaskFilter==='Все'||t.cat===activeTaskFilter);
+g.innerHTML=list.map(({t,i})=>{
+const st=TASK_STATUS[t.status];
+return `
+<article class="task fade" onclick="openTask(${i})">
+<div class="t-top"><h4>${t.t}</h4><span class="t-price">${t.price}</span></div>
+<p class="t-need">${t.need}</p>
+<div class="t-meta"><span class="t-chip ${st[1]}">${st[0]}</span><span class="t-chip conf">${t.conf}</span><span class="t-chip src">${t.src}</span></div>
+<div class="t-hint">Как решаю →</div>
+</article>`;}).join('');
+observeFades();
+}
+function openTask(i){
+const t=TASKS[i];
+const st=TASK_STATUS[t.status];
+document.getElementById('pm-body').innerHTML=`
+<span class="badge">${t.cat}</span>
+<h3>${t.t}</h3>
+<div class="date">Источник: ${t.src} · ${t.conf} · бюджет: ${t.price}</div>
+<div class="t-meta" style="margin:0 0 12px;"><span class="t-chip ${st[1]}">${st[0]}</span><span class="t-chip conf">${t.conf}</span><span class="t-chip src">${t.src}</span></div>
+<p><b style="color:var(--text)">Задача заказчика:</b> ${t.need}</p>
+<p><b style="color:var(--text)">Как решаю:</b> ${t.how}</p>
+${t.status==='wip'?'<p style="color:#fcd34d;">Решение в работе — выложу на сайт в течение 1–2 недель. Пока не продаю и не обещаю готового.</p>':''}
+${t.proj!==undefined?`<button class="btn btn-outline" onclick="openProject(${t.proj})">Открыть готовое решение →</button>`:''}
+<a class="btn btn-primary" href="#order" onclick="closeProject()" style="margin-left:8px;">Обсудить похожую задачу</a>`;
+document.getElementById('projectModal').classList.add('open');
+document.body.style.overflow='hidden';
+}
+
+/* ── Бегущая строка ── */
+const TECH=['СКД','Язык запросов','Управляемые формы','HTTP-сервисы','JSON/XML','Транзакции','Excel · VBA','Регламентные задания','НайтиПоСсылкам','Telegram Bot API','Парсинг файлов','Оптимизация запросов'];
+document.getElementById('tickerTrack').innerHTML=(TECH.map(t=>`<span>${t}</span>`).join('')).repeat(2);
+
+/* ── Печатающийся текст ── */
+const PHRASES=['отчётах на СКД','интеграциях с API','загрузке из Excel','Telegram-ботах для 1С','автоматизации Excel'];
+let pi=0,ci=0,del=false;
+(function type(){
+const el=document.getElementById('typed');
+const w=PHRASES[pi];
+el.textContent=w.slice(0,ci);
+if(!del){if(ci<w.length){ci++;setTimeout(type,55);}else{del=true;setTimeout(type,1800);}}
+else{if(ci>0){ci--;setTimeout(type,28);}else{del=false;pi=(pi+1)%PHRASES.length;setTimeout(type,350);}}
+})();
+
+document.getElementById('statProjects').dataset.count=PROJECTS.length;
+const statEl=document.getElementById('statProjects');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const target=+e.target.dataset.count;let n=0;const step=Math.max(1,Math.round(target/30));const t=setInterval(()=>{n=Math.min(target,n+step);e.target.textContent=n+(n>=target?'+':'');if(n>=target)clearInterval(t);},40);so.unobserve(e.target);}}),{threshold:.4});
+so.observe(statEl);
+
+const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';bo.unobserve(e.target);}}),{threshold:.5});
+document.querySelectorAll('.bar-fill').forEach(el=>bo.observe(el));
+
+document.addEventListener('mousemove',e=>{
+const card=e.target.closest('.card,.task');
+document.querySelectorAll('.card,.task').forEach(c=>{if(c!==card){c.style.setProperty('--my','0%');}});
+if(!card)return;
+const r=card.getBoundingClientRect();
+card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+card.style.setProperty('--my',(e.clientY-r.top)+'px');
+});
+
+const APPS=[
+{name:'Сверка таблиц Excel',slug:'Sverka_tablic_Excel',ver:'Windows · .exe, ~29 МБ · v1.0',desc:'Сравнивает два Excel-файла по ключевому столбцу и показывает, что добавилось, удалилось и изменилось. Полезно при сверке прайсов и выгрузок из 1С. Скачали — запустили, Python не нужен.',tags:['Windows','Excel','Сверка'],exe:'https://github.com/reunov-dev/reunov-dev.github.io/releases/latest/download/Sverka_tablic_Excel.exe',shots:[['Sverka_tablic_Excel.png','Окно программы: выбор файлов и ключевого столбца'],['Sverka_tablic_Excel2.png','Результат сверки: изменённые, добавленные, пропавшие'],['Sverka_tablic_Excel3.png','Отчёт в Excel — старое и новое значение каждого поля']],details:'Что делает:\n— сравнивает старый и новый файл по ключевому столбцу (артикул, ИНН, номер);\n— формирует отчёт XLSX с тремя листами: «Изменённые», «Добавленные», «Пропавшие».\n\nКак пользоваться:\n1. «Старый файл» — эталон, «как было».\n2. «Новый файл» — «как стало».\n3. Ключевой столбец — заголовок, по которому сопоставляются строки (например «Артикул»); пусто — берётся первый столбец.\n4. Кнопка «Сверить файлы» — отчёт сохраняется рядом со старым файлом.\n\nСовет: файлы можно перетащить мышью прямо на иконку программы — поля заполнятся сами.'},
+{name:'Пакетная конвертация XLSX → CSV',slug:'XLSX_v_CSV',ver:'Windows · .exe, ~29 МБ · v1.0',desc:'Конвертирует Excel-файлы в CSV: один файл или целую папку за раз. Кодировка UTF-8 с BOM — Excel и 1С открывают результат без настроек. Python не нужен.',tags:['Windows','Excel','Конвертация'],exe:'https://github.com/reunov-dev/reunov-dev.github.io/releases/latest/download/XLSX_v_CSV.exe',shots:[['XLSX_v_CSV.png','Окно программы: источник, папка результата, разделитель'],['XLSX_v_CSV2.png','Процесс конвертации с пофайловым статусом'],['XLSX_v_CSV3.png','Готовые CSV в папке']],details:'Что делает:\n— конвертирует один файл или все *.xlsx и *.xlsm в папке;\n— берёт первый лист каждой книги (или указанный в поле «Имя листа»);\n— разделитель по умолчанию «;» — стандарт для русского Excel.\n\nКак пользоваться:\n1. «Что конвертируем» — один Excel-файл или папка с файлами.\n2. «Папка для CSV» — можно оставить пустым, тогда CSV появится рядом с исходником.\n3. Кнопка «Конвертировать» — в статусе видно результат по каждому файлу.\n\nТиповой сценарий: подготовить выгрузки перед загрузкой в 1С.'},
+{name:'Свод из многих файлов',slug:'Svod_iz_faylov',ver:'Windows · .exe, ~29 МБ · v1.0',desc:'Собирает много однотипных Excel-файлов в одну общую таблицу: столбцы объединяются по заголовкам, у каждой строки видно имя файла-источника. Python не нужен.',tags:['Windows','Excel','Данные'],exe:'https://github.com/reunov-dev/reunov-dev.github.io/releases/latest/download/Svod_iz_faylov.exe',shots:[['Svod_iz_faylov.png','Окно программы: список файлов и папка сохранения'],['Svod_iz_faylov2.png','Готовый свод с колонкой «Файл» — видно, откуда каждая строка']],details:'Что делает:\n— собирает файлы из списка или целой папки;\n— объединяет столбцы по заголовкам, даже если структура слегка различается;\n— добавляет столбцы «Файл» и «Лист» — видно, откуда каждая строка;\n— пропускает пустые строки и временные файлы Excel.\n\nКак пользоваться:\n1. «Добавить файлы…» — отметьте нужные книги, либо укажите целую папку.\n2. «Куда сохранить» — выберите папку.\n3. Кнопка «Собрать свод» — итоговый файл появится в выбранной папке.\n\nТиповой сценарий: свести выгрузки с нескольких складов или за несколько дней в одну таблицу.'},
+{name:'Генератор ДКП',slug:'DKPGenerator',ver:'Windows · .zip, ~16 МБ · v1.0',desc:'Создаёт готовый договор купли-продажи автомобиля в Word: заполните поля — получите .docx с договором, распиской о получении денег и актом приёма-передачи. Суммы цифрами и прописью, печать с выбором принтера. Бесплатно, работает офлайн.',tags:['Windows','Документы','Печать'],exe:'https://reunov-dev.github.io/DKPGenerator.zip',shots:[['DKPGenerator.png','Окно программы: стороны сделки, автомобиль и предпросмотр'],['DKPGenerator2.png','Заполненная форма с предпросмотром договора'],['DKPGenerator3.png','Готовый договор — вид в Word']],details:'Что делает:\n— формирует договор купли-продажи автомобиля в формате .docx;\n— в комплекте: договор, расписка о получении денег, акт приёма-передачи;\n— суммы выводятся цифрами и прописью, дата — словами («03» декабря 2026 г.);\n— проверяет поля перед сохранением: VIN (17 символов, без I/O/Q), серию и номер паспорта, формат даты;\n— печать прямо из программы с выбором принтера (локальные и сетевые).\n\nКак пользоваться:\n1. Распакуйте архив и запустите DKPGenerator.exe — установка не требуется.\n2. Заполните вкладки «Стороны», «Автомобиль», «Условия» — предпросмотр обновляется сам.\n3. «Запомнить мои данные» — реквизиты продавца вводятся один раз.\n4. «Сохранить в Word» — программа проверит поля и сохранит .docx.\n5. «Печать…» — выберите принтер, документ уйдёт на печать.\n\nПри первом запуске Windows может показать окно SmartScreen: нажмите «Подробнее» → «Выполнить в любом случае». Это стандартная реакция на программы без цифровой подписи.\n\nВажно: программа формализует типовой договор и не заменяет юридическую консультацию — в нестандартных сделках (залог, наследство, доверенность) проконсультируйтесь с юристом.'}
+];
+
+function appDocs(i){const a=APPS[i];genReadme({name:a.name,slug:a.slug,ver:a.ver,desc:a.desc,tags:a.tags,url:a.exe,paid:false});}
+function appInstr(i){const a=APPS[i];genInstr({name:a.name,slug:a.slug,ver:a.ver,details:a.details});}
+function renderApps(){
+const g=document.getElementById('appsGrid');
+g.innerHTML=APPS.map((a,i)=>`
+<article class="card fade" onclick="openApp(${i})">
+${a.shots?`<img class="app-shot" src="${a.shots[0][0]}" alt="${a.name}" loading="lazy">`:''}
+<span class="badge">${a.exe?'Готово · exe':'Скоро'}</span>
+<h3>${a.name}</h3>
+<p>${a.desc}</p>
+<div class="tech-list">${a.tags.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
+<div class="meta">${a.ver}</div>
+${a.exe?`<a class="btn btn-exe" href="${a.exe}" download onclick="event.stopPropagation()">⬇ Скачать</a>`:''}
+<div>
+<button class="btn-doc" onclick="event.stopPropagation();appDocs(${i})">📄 README</button>
+<button class="btn-doc" onclick="event.stopPropagation();appInstr(${i})">📄 Инструкция</button>
+</div>
+<div class="more-hint" style="margin-top:8px;">Подробнее →</div>
+</article>`).join('');
+observeFades();
+}
+function openApp(i){
+const a=APPS[i];
+const paras=(a.details||a.desc).split(/\n\s*\n/).map(x=>`<p>${x}</p>`).join('');
+const gallery=a.shots?a.shots.map(s=>`<figure class="app-fig"><img src="${s[0]}" alt="${s[1]}" loading="lazy"><figcaption>${s[1]}</figcaption></figure>`).join(''):'';
+document.getElementById('pm-body').innerHTML=`
+<span class="badge">${a.exe?'Готово · exe':'Скоро'}</span>
+<h3>${a.name}</h3>
+<div class="date">${a.ver}</div>
+<div class="app-gallery">${gallery}</div>
+${paras}
+<div class="tech-list" style="margin-bottom:14px;">${a.tags.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
+${a.exe?`<a class="btn btn-exe" href="${a.exe}" download>⬇ Скачать — ${a.ver}</a>`:''}
+<div>
+<button class="btn-doc" onclick="appDocs(${i})">📄 README.txt</button>
+<button class="btn-doc" onclick="appInstr(${i})">📄 Инструкция.txt</button>
+</div>
+${a.exe?'<p class="exe-note">Если Windows SmartScreen предупредит о неизвестном издателе: нажмите «Подробнее» → «Выполнить в любом случае». Первый запуск может занять 5–10 секунд — это нормально.</p>':''}`;
+document.getElementById('projectModal').classList.add('open');
+document.body.style.overflow='hidden';
+}
+
+/* ── Магазин: 4 позиции (шаблонизатор ДКП удалён — его роль выполняет Генератор ДКП) ── */
+const SHOP=[
+{name:'Пакетная печать PDF',slug:'BatchPrintPDF',status:'paid',price:720,ver:'Windows · .exe · электронная доставка',desc:'Печатает все PDF-документы из выбранной папки одним запуском: выбор принтера, количество копий, порядок файлов. Для офисов, где десятки документов отправляют на печать вручную по одному.',tags:['Windows','PDF','Печать'],
+/* TODO: заменить buy на платёжную ссылку из кабинета Робокассы (Выставление счетов) */
+buy:'mailto:ijavaman@ya.ru?subject=Покупка: Пакетная печать PDF',
+details:'Что делает:\n— печатает все PDF из выбранной папки одним запуском;\n— выбор принтера, количества копий и порядка файлов.\n\nКак пользоваться:\n1. Запустите программу.\n2. Выберите папку с PDF-документами.\n3. Выберите принтер и количество копий.\n4. Задайте порядок файлов.\n5. Нажмите «Печать» — документы уйдут на принтер один за другим.\n\nПосле оплаты файл приходит на вашу почту в течение одного рабочего дня. Кассовый чек — автоматически.'},
+{name:'Генератор ДКП',slug:'DKPGenerator',status:'free',price:0,ver:'Windows · .zip ~16 МБ · без установки',desc:'Готовый договор купли-продажи автомобиля в Word: договор, расписка о получении денег и акт приёма-передачи. Суммы цифрами и прописью, печать с выбором принтера. Работает офлайн, установка не требуется. Это и есть шаблонизатор ДКП: поля формы → готовый документ.',tags:['Windows','Документы','Печать'],url:'https://reunov-dev.github.io/DKPGenerator.zip',appIndex:3},
+{name:'Генератор этикеток',slug:'Etiketki',status:'wip',price:490,eta:'декабрь 2026',ver:'Windows · в разработке',desc:'Печать этикеток и ценников партиями: шаблон из Excel, подстановка данных, вывод на принтер.',tags:['Windows','Excel','Печать'],details:'План:\n— шаблон этикетки/ценника;\n— данные из Excel: одна строка — одна этикетка;\n— пакетная печать на выбранный принтер.\n\nСтатус: в работе. Цена при выходе — ориентировочно 490 ₽. Не продаётся, пока не готово.'},
+{name:'Ассистент селлера',slug:'SellerAssist',status:'wip',price:1490,eta:'2027',ver:'Windows · в разработке',desc:'Помощник для продавцов маркетплейсов: сбор аналитики и контроль остатков.',tags:['Windows','Маркетплейсы'],details:'План:\n— сбор аналитики продаж;\n— контроль остатков и предупреждения.\n\nСтатус: в работе. Цена при выходе — ориентировочно 1 490 ₽. Не продаётся, пока не готово.'}
+];
+function shopData(i){
+const s=SHOP[i];
+const details=s.details||(s.appIndex!==undefined?APPS[s.appIndex].details:s.desc);
+return {name:s.name,slug:s.slug,ver:s.ver,desc:s.desc,tags:s.tags,url:s.url||s.buy,paid:s.status==='paid',price:s.price,details:details};
+}
+function shopDocs(i){genReadme(shopData(i));}
+function shopInstr(i){genInstr(shopData(i));}
+function renderShop(){
+const g=document.getElementById('shopGrid');
+g.innerHTML=SHOP.map((s,i)=>{
+let badge='',action='',note='';
+if(s.status==='paid'){badge=`<span class="badge buy-badge">В продаже · ${s.price} ₽</span>`;action=`<a class="btn-buy" href="${s.buy}" onclick="event.stopPropagation()">Купить за ${s.price} ₽</a>`;note='Оплата через Робокассу · файл на почту в течение рабочего дня';}
+else if(s.status==='free'){badge='<span class="badge buy-badge">Бесплатно</span>';action=`<a class="btn-buy" href="${s.url}" download onclick="event.stopPropagation()">Скачать бесплатно</a>`;note='Бесплатная утилита · подробности в разделе «Полезные утилиты»';}
+else{badge='<span class="badge soon-badge">В работе</span>';note=`Ожидается: ${s.eta} · цена при выходе ~${s.price} ₽ · пока не продаётся`;}
+return `
+<article class="card fade" style="cursor:pointer;" onclick="openShop(${i})">
+${badge}
+<h3>${s.name}</h3>
+<p>${s.desc}</p>
+<div class="tech-list">${s.tags.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
+<div class="meta">${s.ver}</div>
+${action}
+<div>
+<button class="btn-doc" onclick="event.stopPropagation();shopDocs(${i})">📄 README</button>
+<button class="btn-doc" onclick="event.stopPropagation();shopInstr(${i})">📄 Инструкция</button>
+</div>
+<div class="price-note">${note}</div>
+<div class="more-hint">Подробнее →</div>
+</article>`;}).join('');
+observeFades();
+}
+function openShop(i){
+const s=SHOP[i];const d=shopData(i);
+const paras=(d.details||s.desc).split(/\n\s*\n/).map(x=>`<p>${x}</p>`).join('');
+const gallery=(s.appIndex!==undefined&&APPS[s.appIndex].shots)?APPS[s.appIndex].shots.map(sh=>`<figure class="app-fig"><img src="${sh[0]}" alt="${sh[1]}" loading="lazy"><figcaption>${sh[1]}</figcaption></figure>`).join(''):'';
+let action='';
+if(s.status==='paid')action=`<a class="btn-buy" href="${s.buy}">Купить за ${s.price} ₽</a><p class="exe-note">Оплата картой или СБП через Робокассу. Чек — на почту автоматически, файл — в течение одного рабочего дня. Условия — в <a href="offer.html" style="color:var(--accent);">оферте</a>.</p>`;
+else if(s.status==='free')action=`<a class="btn-buy" href="${s.url}" download>Скачать бесплатно</a>`;
+else action=`<p class="exe-note" style="color:#fcd34d;">В работе · ожидается ${s.eta} · цена при выходе ~${s.price} ₽. Не продаётся, пока не готово.</p>`;
+document.getElementById('pm-body').innerHTML=`
+<span class="badge ${s.status==='wip'?'soon-badge':'buy-badge'}">${s.status==='paid'?'В продаже · '+s.price+' ₽':s.status==='free'?'Бесплатно':'В работе'}</span>
+<h3>${s.name}</h3>
+<div class="date">${s.ver}</div>
+${gallery?`<div class="app-gallery">${gallery}</div>`:''}
+${paras}
+<div class="tech-list" style="margin-bottom:14px;">${s.tags.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
+${action}
+<div>
+<button class="btn-doc" onclick="shopDocs(${i})">📄 README.txt</button>
+<button class="btn-doc" onclick="shopInstr(${i})">📄 Инструкция.txt</button>
+</div>`;
+document.getElementById('projectModal').classList.add('open');
+document.body.style.overflow='hidden';
+}
+
+const ARTICLES=[
+{title:'Загрузка из Excel в 1С: пять ошибок, которые ломают загрузку',desc:'Проверьте эти пять пунктов до загрузки — и половина «мистических» сбоев исчезнет.',detail:`Периодически мне приносят на «починить» обработки загрузки из Excel, и почти в каждой я нахожу одни и те же проблемы. Собрал пять самых частых.
+
+1. Число в текстовой ячейке. Артикул «001» в Excel по умолчанию превращается в число 1. На экране выглядит так же, а при загрузке 1С сравнивает «001» и «1» и не находит элемент. Лечится: колонку артикула заранее объявить текстовой или сравнивать приведённые значения.
+
+2. Объединённые ячейки и шапка в две строки. Заголовок, «разлитый» на две ячейки, ломает разбор. Заголовки должны быть в одну строку — либо обработка должна уметь спрашивать, в какой строке заголовок.
+
+3. Невидимые символы. Неразрывные пробелы и «хвосты» после копирования из 1С или с сайта: строка «Одинаковая» и «Одинаковая » для компьютера — разные. Перед сравнением полезно нормализовать: срезать пробелы, сжимать двойные в одинарные.
+
+4. Файл занят другим процессом. Самая обидная: обработка неделю работала, а сегодня упала. Причина — исходник открыт в Excel, и файл нельзя прочитать. Правило: закрывайте исходник перед загрузкой или работайте с копией.
+
+5. Дубли в самих данных. Две одинаковые строки в файле — и после загрузки в справочнике два элемента. Поэтому перед записью полезно проверять дубли и складывать их в отдельный лист отчёта.
+
+Мой порядок проверки: открыть файл глазами (заголовки, типы, скрытые строки) → тестовый прогон на десяти строках → и только потом полная загрузка. Дешевле остановиться на десятке строк, чем потом разбирать сотни задвоенных элементов.`},
+{title:'Дубли в номенклатуре: как найти их и не навредить',desc:'Почему дубли неизбежны, как их правильно искать и почему удалять сразу нельзя.',detail:`Дубли в справочнике появляются не потому, что пользователи «неправильно работают», а потому что одна позиция приходит в систему разными путями: выгрузка из Excel, копирование существующего элемента, загрузка с сайта, ручной ввод под другим именем. «Кабель ПВС 3х1,5» и «кабель ПВС 3х1.5» — уже два разных элемента.
+
+Как искать: сравнивать нужно не наименование «как есть», а нормализованное — без лишних пробелов, в едином регистре, с заменой «Е» на «Ё», без хвостовых точек и скобок. Тогда «Молоток слесарный» и «молоток слесарный» станут одинаковой строкой.
+
+Второй критерий — совпадение важных реквизитов: артикул, штрихкод, ИНН контрагента. Наименование может совпасть случайно, артикул — почти нет.
+
+Что делать с найденными дублями: сначала ничего. Пометка на удаление раньше времени опасна: если дубль участвует в документах, ссылки на него останутся, и запросы начнут расщеплять суммы по двум элементам. Порядок такой: отчёт со всеми совпадениями → список ссылок на каждый дубль → перенос ссылок на «главный» элемент → и только потом пометка на удаление.
+
+И обязательно: перед массовой чисткой сделать копию базы или хотя бы выгрузить текущее состояние справочника в Excel. Откатить удаление невозможно, а исправлять неправильно склеенные документы — дорого.
+
+Именно поэтому в моих обработках поиск и склейка дублей идут раздельно: сначала отчёт со всеми совпадениями, потом решение по каждой паре принимает человек.`}
+];
+
+function renderArticles(){
+const g=document.getElementById('articlesGrid');
+g.innerHTML=ARTICLES.map((a,i)=>`
+<article class="card fade" onclick="openArticle(${i})">
+<span class="badge">Статья</span>
+<h3>${a.title}</h3>
+<p>${a.desc}</p>
+<div class="more-hint">Читать →</div>
+</article>`).join('');
+observeFades();
+}
+function openArticle(i){
+const a=ARTICLES[i];
+const paras=(a.detail||a.desc).split(/\n\s*\n/).map(x=>`<p>${x}</p>`).join('');
+document.getElementById('pm-body').innerHTML=`
+<span class="badge">Статья</span>
+<h3>${a.title}</h3>
+${paras}`;
+document.getElementById('projectModal').classList.add('open');
+document.body.style.overflow='hidden';
+}
+
+const toTop=document.getElementById('toTop');
+addEventListener('scroll',()=>{toTop.classList.toggle('visible',scrollY>600);});
+
+renderFilters();
+renderProjects();
+renderTaskFilters();
+renderTasks();
+renderApps();
+renderShop();
+renderArticles();
+observeFades();
+</script>
+</body>
+</html>
